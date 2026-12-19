@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سپید اپ | SepidApp — استودیو توسعه افزونه‌های وردپرس و ووکامرس</title>
+  <meta name="description" content="استودیو سپید اپ (SepidApp) — توسعه افزونه‌های سبک، امن و سازگار با ووکامرس مدرن (HPOS و بلاک پرداخت) با پشتیبانی کامل از زبان فارسی و راست‌چین." />
+  <meta name="theme-color" content="#0b1120" />
+  <style>
+    @font-face {
+      font-family: "SepidVazir";
+      src: url("./assets/fonts/Vazirmatn-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "SepidVazir";
+      src: url("./assets/fonts/Vazirmatn-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #0b1120;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --mint: #5eead4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "SepidVazir", Tahoma, sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1080px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    header.hero {
+      background:
+        radial-gradient(circle at 18% 24%, rgba(13, 148, 136, 0.34) 0%, rgba(13, 148, 136, 0) 44%),
+        radial-gradient(circle at 88% 76%, rgba(14, 116, 144, 0.24) 0%, rgba(14, 116, 144, 0) 42%),
+        linear-gradient(140deg, #0b1120 0%, #13253f 58%, #0f172a 100%);
+      color: #f8fafc;
+      padding: 28px 0 92px;
+      position: relative;
+    }
+
+    nav.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 56px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(94, 234, 212, 0.12);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: var(--mint);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.38;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: #cbd5e1;
+      max-width: 58ch;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--teal);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-block;
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(203, 213, 225, 0.35);
+      font-size: 15px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-ghost:hover { border-color: #ffffff; color: #ffffff; }
+
+    .spec-panel {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 26px;
+      backdrop-filter: blur(8px);
+    }
+
+    .spec-panel-title {
+      font-size: 13px;
+      color: var(--mint);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 14px;
+    }
+
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row span:first-child { color: #cbd5e1; }
+    .spec-row span:last-child { color: #ffffff; font-weight: 700; direction: ltr; }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      margin-bottom: 36px;
+      max-width: 62ch;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-num {
+      display: inline-block;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .card p {
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .principles {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .checklist li {
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .checklist strong { color: var(--ink); }
+
+    .contact-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 40px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box h2 { font-size: 24px; margin-bottom: 8px; }
+    .contact-box p { color: #cbd5e1; font-size: 14px; }
+
+    .email-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      direction: ltr;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.18s ease;
+    }
+
+    .email-pill:hover { background: rgba(20, 184, 166, 0.3); border-color: var(--mint); }
+
+    footer {
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cards, .split { grid-template-columns: 1fr; }
+      header.hero { padding-bottom: 64px; }
+      nav.topbar { padding-bottom: 36px; }
+      .nav-links { display: none; }
+      section { padding: 56px 0; }
+      .contact-box { padding: 30px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="topbar">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true">س</span>
+          <span>سپید اپ | <span dir="ltr">SepidApp</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#focus">حوزه فعالیت</a>
+          <a href="#standards">استانداردها</a>
+          <a href="#contact">تماس</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">استودیو توسعه نرم‌افزار وب و موبایل</span>
+          <h1>افزونه‌های سریع، سبک و بدون دردسر برای وردپرس و ووکامرس</h1>
+          <p class="hero-lead">
+            در سپید اپ (<span dir="ltr">SepidApp</span>) ابزارها و افزونه‌های اختصاصی ووکامرس را با تمرکز بر سرعت واقعی، امنیت، سازگاری با معماری جدید وردپرس و تجربه کاملاً راست‌چین فارسی طراحی و تولید می‌کنیم.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="#focus">آشنایی با رویکرد فنی</a>
+            <a class="btn-ghost" href="#contact">ارتباط مستقیم</a>
+          </div>
+        </div>
+
+        <aside class="spec-panel" aria-label="مشخصات فنی">
+          <div class="spec-panel-title">پایه فنی محصولات</div>
+          <div class="spec-row"><span>معماری سفارش</span><span>HPOS Ready</span></div>
+          <div class="spec-row"><span>بلاک پرداخت</span><span>Checkout Blocks</span></div>
+          <div class="spec-row"><span>نسخه PHP</span><span>PHP 8.1 – 8.3+</span></div>
+          <div class="spec-row"><span>فونت پنل فارسی</span><span>Local Vazirmatn</span></div>
+          <div class="spec-row"><span>وابستگی خارجی</span><span>Zero CDN</span></div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="focus">
+      <div class="container">
+        <div class="section-head">
+          <h2>حوزه فعالیت سپید اپ</h2>
+          <p>تمرکز ما روی ساخت ابزارهای مستقل، کم‌حجم و کاربردی برای فروشگاه‌ها و تیم‌های فنی ایرانی است.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>افزونه‌های مدرن ووکامرس</h3>
+            <p>توسعه اختصاصی با ساختار <span dir="ltr">OOP PHP 8.1+</span>، پشتیبانی رسمی از جدول سفارش سریع (<span dir="ltr">HPOS</span>) و سازگاری با بلاک پرداخت جدید ووکامرس.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>بومی‌سازی واقعی فارسی</h3>
+            <p>رابط مدیریت راست‌چین با فونت محلی <span dir="ltr">Vazirmatn</span>، پشتیبانی از تقویم شمسی و تبدیل خودکار ارقام فارسی و عربی بدون تحمیل کندی یا فایل خارجی.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>اپلیکیشن‌های کاربردی موبایل</h3>
+            <p>طراحی و توسعه ابزارهای سبک اندرویدی با رابط کاربری ساده، فارسی و استاندارد برای استفاده روزمره کاربران.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards" class="principles">
+      <div class="container">
+        <div class="split">
+          <div class="section-head">
+            <h2>استاندارد کیفیت پیش از انتشار</h2>
+            <p>هر افزونه قبل از عرضه، داخل محیط تمیز وردپرس و ووکامرس به صورت واقعی نصب، بررسی و تست می‌شود.</p>
+          </div>
+
+          <ul class="checklist">
+            <li><strong>کدنویسی تمیز و امن:</strong> رعایت کامل <span dir="ltr">Nonce</span>، کنترل سطح دسترسی، <span dir="ltr">Sanitize / Escape</span> و کوئری‌های امن <span dir="ltr">$wpdb->prepare()</span>.</li>
+            <li><strong>بدون خطا در حالت دیباگ:</strong> اجرای کامل در محیط <span dir="ltr">WP_DEBUG=true</span> بدون خطای <span dir="ltr">Fatal</span> یا تداخل با هسته ووکامرس.</li>
+            <li><strong>مستقل و بدون CDN خارجی:</strong> تمام فونت‌ها و دارایی‌های ضروری به‌صورت محلی بسته‌بندی می‌شوند تا روی اینترنت ایران سریع لود شوند.</li>
+            <li><strong>حذف پاک:</strong> پاکسازی منظم تنظیمات و زمان‌بندی‌ها هنگام حذف کامل افزونه از پیشخوان وردپرس.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>ارتباط با استودیو سپید اپ</h2>
+            <p>برای پرسش‌های فنی یا همکاری تجاری می‌توانید از طریق ایمیل رسمی استودیو پیام بفرستید.</p>
+          </div>
+          <a class="email-pill" href="mailto:ehsanrabbani.official@gmail.com">ehsanrabbani.official@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © ۱۴۰۵ استودیو سپید اپ (<span dir="ltr">SepidApp</span>) — تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+</body>
+</html>
