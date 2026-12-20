@@ -1,0 +1,13 @@
+{
+  "updated_at": "2026-12-20T02:49:41Z",
+  "items": [
+    {
+      "id": "wp:voka-wc-helper",
+      "slug": "voka-wc-helper",
+      "name_fa": "ووکـا اعتبارسنجی هوشمند تسویه‌حساب ایران",
+      "tagline_fa": "ابزار کاربردی سپید اپ",
+      "url": "https://xm4city.github.io/sepidapp/wc-helper/",
+      "type": "wp_plugin"
+    }
+  ]
+}
