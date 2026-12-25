@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ووکا پیام‌رسان پرو | معرفی امکانات</title>
+<style>
+  @font-face { font-family:"SepidVazir"; src:url("../assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight:400; }
+  @font-face { font-family:"SepidVazir"; src:url("../assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight:700; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"SepidVazir",Tahoma,sans-serif; background:#f8fafc; color:#0b1120; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,#0b1120 0%,#13253f 58%,#0f766e 100%); color:#fff; padding:56px 24px; text-align:center; }
+  .hero h1 { font-size:clamp(26px,4vw,42px); margin-bottom:14px; }
+  .hero p { color:#cbd5e1; max-width:760px; margin:0 auto; font-size:16px; }
+  .wrap { width:min(1080px,100% - 32px); margin:40px auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:36px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; }
+  .card strong { display:block; margin-bottom:6px; color:#0f766e; }
+  .shots { display:grid; gap:22px; }
+  figure { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:10px; box-shadow:0 6px 20px rgba(15,23,42,.05); }
+  figure img { width:100%; height:auto; display:block; border-radius:8px; }
+  footer { text-align:center; color:#64748b; padding:32px 16px; font-size:13px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <h1>ووکا پیام‌رسان پرو (بله، ایتا و تلگرام ووکامرس)</h1>
+    <p>اتصال هوشمند ووکامرس به بله، ایتا و تلگرام با سوئیچ خودکار اینترنت ملی (Failover)، دکمه‌های شیشه‌ای مدیریت سفارش، دستور /track، ساعات سکوت تهران و بازیابی سبد خرید رهاشده با کد تخفیف خودکار.</p>
+  </header>
+  <main class="wrap">
+    <div class="grid">
+      <div class="card"><strong>مقاوم در اینترنت ملی</strong>ارسال هوشمند روی بله، ایتایار و تلگرام (با پشتیبانی Cloudflare Worker) در حالت Failover یا همزمان.</div>
+      <div class="card"><strong>مدیریت تعاملی سفارش</strong>دکمه‌های شیشه‌ای امضاشده با HMAC-SHA256 برای تایید، تکمیل، لغو و ثبت کد رهگیری پستی با دستور <code>/track</code>.</div>
+      <div class="card"><strong>بازیابی سبد رهاشده</strong>یادآوری ۳مرحله‌ای در تسویه‌حساب کلاسیک و بلوکی به همراه ساخت خودکار کد تخفیف یک‌بارمصرف ۴۸ ساعته.</div>
+      <div class="card"><strong>استاندارد فنی مدرن</strong>سازگار با HPOS و WooCommerce 11.4، فونت محلی Vazirmatn، ساعات سکوت تهران و ابزار سلامت سیستم.</div>
+    </div>
+    <div class="shots"><figure><img src="./01_messengers_failover.png" alt="ووکا پیام‌رسان پرو" loading="lazy" /></figure>
+<figure><img src="./02_events_template_preview.png" alt="ووکا پیام‌رسان پرو" loading="lazy" /></figure>
+<figure><img src="./03_abandoned_cart_recovery.png" alt="ووکا پیام‌رسان پرو" loading="lazy" /></figure>
+<figure><img src="./04_diagnostics_and_logs.png" alt="ووکا پیام‌رسان پرو" loading="lazy" /></figure>
+<figure><img src="./05_plugins_active_compat.png" alt="ووکا پیام‌رسان پرو" loading="lazy" /></figure></div>
+  </main>
+  <footer>صفحه معرفی امکانات و تصاویر واقعی محصول — سپید اپ • نسخه ۱.۱.۰</footer>
+</body>
+</html>
